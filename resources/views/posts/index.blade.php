@@ -30,17 +30,24 @@
                 <p class="text-gray-700 dark:text-gray-300 mt-1">{{ Str::limit($post->content, 120) }}</p>
                 <small class="text-gray-500 dark:text-gray-400">✍️ By {{ $post->user->name }} | {{ $post->created_at->diffForHumans() }}</small>
 
-                <div class="mt-2">
-                    @can('update', $post)
-                        <a href="{{ route('posts.edit', $post) }}" class="text-green-500 dark:text-green-400 hover:underline ml-2">✏️ Edit</a>
-                    @endcan
-                    @can('delete', $post)
-                        <form action="{{ route('posts.destroy', $post) }}" method="POST" class="inline">
-                            @csrf
-                            @method('DELETE')
-                            <button class="text-red-500 dark:text-red-400 hover:underline ml-2" onclick="return confirm('Are you sure?')">🗑 Delete</button>
-                        </form>
-                    @endcan
+                <div class="mt-3 flex items-center justify-between">
+                    <a href="{{ route('posts.show', $post) }}"
+                       class="text-blue-500 dark:text-blue-400 hover:underline font-medium">
+                        👉 Read More
+                    </a>
+
+                    <div>
+                        @can('update', $post)
+                            <a href="{{ route('posts.edit', $post) }}" class="text-green-500 dark:text-green-400 hover:underline ml-2">✏️ Edit</a>
+                        @endcan
+                        @can('delete', $post)
+                            <form action="{{ route('posts.destroy', $post) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button class="text-red-500 dark:text-red-400 hover:underline ml-2" onclick="return confirm('Are you sure?')">🗑 Delete</button>
+                            </form>
+                        @endcan
+                    </div>
                 </div>
             </div>
         @empty
@@ -53,3 +60,8 @@
         </div>
     </div>
 </x-app-layout>
+
+
+
+
+
